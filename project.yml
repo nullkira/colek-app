@@ -22,9 +22,7 @@ targets:
       base:
         INFOPLIST_FILE: ColekApp/Resources/Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.colekapp.ios
-        PRODUCT_NAME: Colek
-        PRODUCT_MODULE_NAME: ColekApp
-        TARGETED_DEVICE_FAMILY: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
   ColekAppTests:
     type: bundle.unit-test
@@ -38,3 +36,12 @@ targets:
       base:
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_BUNDLE_IDENTIFIER: com.colekapp.ios.tests
+schemes:
+  ColekApp:
+    build:
+      targets:
+        ColekApp: all
+        ColekAppTests: [test]
+    test:
+      targets:
+        - ColekAppTests

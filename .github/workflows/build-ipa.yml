@@ -52,7 +52,7 @@ jobs:
       - name: Package IPA
         run: |
           mkdir -p build/Payload
-          cp -R build/DerivedData/Build/Products/Release-iphoneos/Colek.app build/Payload/
+          cp -R build/DerivedData/Build/Products/Release-iphoneos/ColekApp.app build/Payload/
           (cd build && zip -r ColekApp.ipa Payload)
           ls -lh build/ColekApp.ipa
 
