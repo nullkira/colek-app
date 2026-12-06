@@ -1,0 +1,40 @@
+name: ColekApp
+options:
+  bundleIdPrefix: com.colekapp
+  deploymentTarget:
+    iOS: "15.0"
+  developmentLanguage: id
+  knownRegions:
+    - id
+    - en
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+targets:
+  ColekApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: ColekApp
+    settings:
+      base:
+        INFOPLIST_FILE: ColekApp/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.colekapp.ios
+        PRODUCT_NAME: Colek
+        PRODUCT_MODULE_NAME: ColekApp
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  ColekAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: ColekAppTests
+    dependencies:
+      - target: ColekApp
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.colekapp.ios.tests

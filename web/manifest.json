@@ -1,0 +1,21 @@
+{
+  "name": "Colek — Pager Berdua",
+  "short_name": "Colek",
+  "description": "Colek iPhone cewe kamu biar langsung bunyi walau notif WA delay.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#130f1e",
+  "theme_color": "#ec4899",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

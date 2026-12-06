@@ -1,0 +1,12 @@
+# Xcode & macOS
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+DerivedData/
+build/
+.DS_Store
+
+# Signing & IPA
+*.ipa
+*.mobileprovision
+*.p12

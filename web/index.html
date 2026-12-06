@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ec4899">
+  <title>Colek — Pager Berdua</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icon-192.png" alt="Colek" class="brand-icon">
+        <div>
+          <h1>Colek</h1>
+          <p class="subtitle">Pengirim Android → iPhone</p>
+        </div>
+      </div>
+      <button id="openSettingsBtn" class="icon-btn" type="button" aria-label="Pengaturan">⚙️</button>
+    </header>
+
+    <!-- Setup Panel -->
+    <section id="setupSection" class="card setup-card hidden">
+      <h2>Sambungkan Ruang Berdua</h2>
+      <p class="muted">Masukin kode ruang yang sama dengan aplikasi Colek di iPhone cewe kamu.</p>
+
+      <label class="field-label" for="roomInput">Kode Ruang Rahasia (min. 6 huruf/angka)</label>
+      <div class="input-row">
+        <input id="roomInput" type="text" placeholder="contoh: colek-a8k3m9p2" autocomplete="off" autocapitalize="none">
+        <button id="generateCodeBtn" class="secondary-btn" type="button">Acak</button>
+      </div>
+
+      <label class="field-label" for="nameInput">Nama Panggilan Kamu</label>
+      <input id="nameInput" type="text" placeholder="Sayang" maxlength="24">
+
+      <details class="advanced">
+        <summary>Pengaturan Lanjutan (Opsional)</summary>
+        <label class="field-label" for="serverInput">Server ntfy</label>
+        <input id="serverInput" type="url" value="https://ntfy.sh" placeholder="https://ntfy.sh">
+      </details>
+
+      <div class="actions-row">
+        <button id="saveSetupBtn" class="primary-btn" type="button">Simpan &amp; Hubungkan</button>
+        <button id="cancelSetupBtn" class="secondary-btn hidden" type="button">Batal</button>
+      </div>
+    </section>
+
+    <!-- Main Dashboard -->
+    <section id="mainSection" class="hidden">
+      <div class="card status-card">
+        <div class="status-head">
+          <div class="status-pill">
+            <span id="statusDot" class="dot dot-gray"></span>
+            <span id="statusTitle">Menunggu sinyal iPhone...</span>
+          </div>
+          <button id="copyCodeBtn" class="chip-btn" type="button">Salin Kode</button>
+        </div>
+        <p id="statusDetail" class="status-detail">Kode ruang: <strong id="roomBadge">-</strong></p>
+      </div>
+
+      <div class="card poke-card">
+        <label class="field-label" for="messageInput">Pesan Colek (opsional)</label>
+        <input id="messageInput" type="text" placeholder="Contoh: Buka WA dong, ada penting!" maxlength="140">
+
+        <div class="preset-grid">
+          <button class="preset-chip" type="button" data-msg="Buka WA dong 💬">Buka WA dong 💬</button>
+          <button class="preset-chip" type="button" data-msg="Angkat telpon 📞">Angkat telpon 📞</button>
+          <button class="preset-chip" type="button" data-msg="Lagi ngapain? 👀">Lagi ngapain? 👀</button>
+          <button class="preset-chip" type="button" data-msg="Kangen ❤️">Kangen ❤️</button>
+          <button class="preset-chip" type="button" data-msg="Cek chat penting ⚡">Cek chat penting ⚡</button>
+        </div>
+
+        <div class="big-buttons">
+          <button id="normalPokeBtn" class="poke-btn normal" type="button">
+            <span class="poke-emoji">👋</span>
+            <span class="poke-title">Colek Biasa</span>
+            <span class="poke-desc">Notif + bunyi lembut</span>
+          </button>
+
+          <button id="urgentPokeBtn" class="poke-btn urgent" type="button">
+            <span class="poke-emoji">🚨</span>
+            <span class="poke-title">Colek Darurat</span>
+            <span class="poke-desc">Bunyi nada dering + getar keras</span>
+          </button>
+        </div>
+
+        <p id="sendFeedback" class="send-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="card history-card">
+        <div class="history-head">
+          <h2>Aktivitas &amp; Balasan Dia</h2>
+          <button id="clearLogBtn" class="text-btn" type="button">Bersihkan</button>
+        </div>
+        <ul id="logList" class="log-list">
+          <li class="empty-log">Belum ada colek terkirim.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
